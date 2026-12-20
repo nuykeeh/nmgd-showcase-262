@@ -1,0 +1,10 @@
+[
+  { "slug": "game", "name": "게임" },
+  { "slug": "uxui", "name": "UX/UI" },
+  { "slug": "branding", "name": "브랜딩" },
+  { "slug": "3d", "name": "3D" },
+  { "slug": "video", "name": "영상" },
+  { "slug": "graphic", "name": "그래픽" },
+  { "slug": "type", "name": "타이포그래피" },
+  { "slug": "interaction", "name": "인터랙션" }
+]

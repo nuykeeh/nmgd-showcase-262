@@ -1,0 +1,107 @@
+---
+// 과목마다 하나씩 붙는 작은 그래픽. 색은 학년 색(--grade-color)을 따른다.
+// 포스터가 나오면 이 모양들을 포스터 요소로 바꾼다.
+interface Props {
+  index: number;
+  grade: number;
+  size?: number;
+  class?: string;
+}
+
+const { index, grade, size = 40, class: className } = Astro.props;
+const motif = index % 13;
+---
+
+<svg
+  class:list={['subject-mark', className]}
+  data-grade={grade}
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  aria-hidden="true"
+  focusable="false"
+>
+  {motif === 0 && <circle cx="50" cy="50" r="42" class="a" />}
+  {
+    motif === 1 && (
+      <>
+        <path d="M8 50a42 42 0 0 1 84 0z" class="a" />
+        <path d="M8 54a42 42 0 0 0 84 0z" class="b" />
+      </>
+    )
+  }
+  {motif === 2 && [20, 50, 80].flatMap((x) => [20, 50, 80].map((y) => <circle cx={x} cy={y} r="11" class={x === 50 && y === 50 ? 'b' : 'a'} />))}
+  {motif === 3 && [10, 32, 54, 76].map((y, i) => <rect x="8" y={y} width="84" height="14" class={i === 1 ? 'b' : 'a'} />)}
+  {
+    motif === 4 && (
+      <>
+        <polygon points="50,8 92,88 8,88" class="a" />
+        <circle cx="50" cy="66" r="12" class="bg" />
+      </>
+    )
+  }
+  {
+    motif === 5 && (
+      <>
+        <circle cx="50" cy="50" r="34" fill="none" stroke-width="16" class="s" />
+        <circle cx="50" cy="50" r="8" class="b" />
+      </>
+    )
+  }
+  {
+    motif === 6 && (
+      <>
+        <rect x="38" y="8" width="24" height="84" class="a" />
+        <rect x="8" y="38" width="84" height="24" class="b" />
+      </>
+    )
+  }
+  {motif === 7 && [30, 54, 78].map((y, i) => <path d={`M6 ${y}q11-20 22 0t22 0t22 0t22 0`} fill="none" stroke-width="9" stroke-linecap="round" class={i === 1 ? 'sb' : 's'} />)}
+  {
+    motif === 8 && (
+      <>
+        <path d="M8 8h40a40 40 0 0 1-40 40z" class="a" />
+        <path d="M92 8v40a40 40 0 0 1-40-40z" class="b" />
+        <path d="M8 92v-40a40 40 0 0 1 40 40z" class="b" />
+        <path d="M92 92h-40a40 40 0 0 1 40-40z" class="a" />
+      </>
+    )
+  }
+  {
+    motif === 9 && (
+      <>
+        <rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)" class="a" />
+        <rect x="40" y="40" width="20" height="20" class="bg" />
+      </>
+    )
+  }
+  {motif === 10 && [42, 30, 18].map((r, i) => <path d={`M${50 - r} 90a${r} ${r} 0 0 1 ${r * 2} 0`} fill="none" stroke-width="9" class={i === 1 ? 'sb' : 's'} />)}
+  {
+    motif === 11 &&
+      [0, 1, 2, 3].flatMap((x) =>
+        [0, 1, 2, 3].map((y) => ((x + y) % 2 === 0 ? <rect x={8 + x * 21} y={8 + y * 21} width="21" height="21" class={x === 2 && y === 2 ? 'b' : 'a'} /> : null)),
+      )
+  }
+  {motif === 12 && [30, 50, 70, 90].map((h, i) => <rect x={8 + i * 22} y={92 - h} width="18" height={h} class={i === 3 ? 'b' : 'a'} />)}
+</svg>
+
+<style>
+  .subject-mark {
+    flex: none;
+  }
+  .a {
+    fill: var(--grade-color, var(--color-accent));
+  }
+  .b {
+    fill: var(--color-text);
+  }
+  .bg {
+    fill: var(--color-bg);
+  }
+  .s {
+    stroke: var(--grade-color, var(--color-accent));
+  }
+  .sb {
+    stroke: var(--color-text);
+  }
+</style>

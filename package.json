@@ -1,0 +1,16 @@
+{
+  "name": "nmgd-showcase-262",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fake": "node scripts/make-fake.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

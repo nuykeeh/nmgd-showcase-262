@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "001",
+    "title": "밤의 신호",
+    "students": [
+      "류도하"
+    ],
+    "subject": "storytelling-design",
+    "fields": [
+      "video"
+    ],
+    "summary": "계절의 색을 따라가는 뮤직비디오",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "002",
+    "title": "조용한 파도",
+    "students": [
+      "박현람",
+      "최서원"
+    ],
+    "subject": "storytelling-design",
+    "fields": [
+      "video"
+    ],
+    "summary": "손글씨가 움직이는 모션그래픽",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "003",
+    "title": "떠다니는 조각",
+    "students": [
+      "한민율"
+    ],
+    "subject": "storytelling-design",
+    "fields": [
+      "graphic",
+      "video"
+    ],
+    "summary": "동화를 다시 쓴 그림책",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "004",
+    "title": "작은 도시",
+    "students": [
+      "최서원"
+    ],
+    "subject": "storytelling-design",
+    "fields": [
+      "video"
+    ],
+    "summary": "한 사람의 아침을 담은 단편 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "005",
+    "title": "잃어버린 조각",
+    "students": [
+      "황민연"
+    ],
+    "subject": "digital-design-literacy",
+    "fields": [
+      "graphic",
+      "uxui"
+    ],
+    "summary": "기억 속 장소를 그린 일러스트 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "006",
+    "title": "보통의 기록",
+    "students": [
+      "박현람"
+    ],
+    "subject": "digital-design-literacy",
+    "fields": [
+      "graphic",
+      "uxui"
+    ],
+    "summary": "기억 속 장소를 그린 일러스트 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "007",
+    "title": "잃어버린 지도",
+    "students": [
+      "서유율"
+    ],
+    "subject": "digital-design-literacy",
+    "fields": [
+      "graphic",
+      "uxui"
+    ],
+    "summary": "동화를 다시 쓴 그림책",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "008",
+    "title": "밤의 편지",
+    "students": [
+      "최나은"
+    ],
+    "subject": "digital-design-literacy",
+    "fields": [
+      "uxui",
+      "graphic"
+    ],
+    "summary": "분리배출 방법을 알려 주는 생활 도우미 앱",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "009",
+    "title": "반짝이는 궤도",
+    "students": [
+      "최나은"
+    ],
+    "subject": "digital-design-literacy",
+    "fields": [
+      "graphic",
+      "uxui"
+    ],
+    "summary": "동화를 다시 쓴 그림책",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "010",
+    "title": "두 번째 목소리",
+    "students": [
+      "황은하",
+      "한지진",
+      "류가연"
+    ],
+    "subject": "digital-design-literacy",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "데이터를 시각화한 인포그래픽",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "011",
+    "title": "밤의 여름",
+    "students": [
+      "강채온"
+    ],
+    "subject": "digital-typeface",
+    "fields": [
+      "type"
+    ],
+    "summary": "모듈로 조립하는 실험적 레터링",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "012",
+    "title": "조용한 산책",
+    "students": [
+      "박현람"
+    ],
+    "subject": "digital-typeface",
+    "fields": [
+      "type"
+    ],
+    "summary": "모듈로 조립하는 실험적 레터링",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "013",
+    "title": "두 번째 기록",
+    "students": [
+      "최예인"
+    ],
+    "subject": "digital-typeface",
+    "fields": [
+      "type"
+    ],
+    "summary": "좁은 화면을 위한 한글 제목용 서체",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "014",
+    "title": "반짝이는 정원",
+    "students": [
+      "이나영"
+    ],
+    "subject": "digital-formative",
+    "fields": [
+      "graphic",
+      "3d"
+    ],
+    "summary": "동화를 다시 쓴 그림책",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "015",
+    "title": "보통의 파도",
+    "students": [
+      "이민연",
+      "서유율"
+    ],
+    "subject": "digital-formative",
+    "fields": [
+      "3d",
+      "graphic"
+    ],
+    "summary": "가상의 행성을 모델링한 3D 일러스트",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "016",
+    "title": "조용한 산책",
+    "students": [
+      "이나영"
+    ],
+    "subject": "digital-formative",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "감정을 도형으로 옮긴 포스터 시리즈",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "017",
+    "title": "잃어버린 섬",
+    "students": [
+      "한지진",
+      "서유율"
+    ],
+    "subject": "digital-formative",
+    "fields": [
+      "3d",
+      "graphic"
+    ],
+    "summary": "일상 사물을 재구성한 3D 조형 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "018",
+    "title": "푸른 파도",
+    "students": [
+      "최서원"
+    ],
+    "subject": "digital-formative",
+    "fields": [
+      "3d",
+      "graphic"
+    ],
+    "summary": "가상의 행성을 모델링한 3D 일러스트",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "019",
+    "title": "반짝이는 파도",
+    "students": [
+      "오유준"
+    ],
+    "subject": "digital-formative",
+    "fields": [
+      "graphic",
+      "3d"
+    ],
+    "summary": "감정을 도형으로 옮긴 포스터 시리즈",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "020",
+    "title": "작은 편지",
+    "students": [
+      "류도하"
+    ],
+    "subject": "computer-graphics-2",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "데이터를 시각화한 인포그래픽",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "021",
+    "title": "오래된 파도",
+    "students": [
+      "황현윤",
+      "이나영"
+    ],
+    "subject": "computer-graphics-2",
+    "fields": [
+      "graphic",
+      "3d"
+    ],
+    "summary": "데이터를 시각화한 인포그래픽",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "022",
+    "title": "느린 파도",
+    "students": [
+      "최서원"
+    ],
+    "subject": "computer-graphics-2",
+    "fields": [
+      "3d"
+    ],
+    "summary": "가상의 행성을 모델링한 3D 일러스트",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "023",
+    "title": "잃어버린 기록",
+    "students": [
+      "오유준"
+    ],
+    "subject": "computer-graphics-2",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "데이터를 시각화한 인포그래픽",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "024",
+    "title": "떠다니는 목소리",
+    "students": [
+      "오시솔"
+    ],
+    "subject": "computer-graphics-2",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "감정을 도형으로 옮긴 포스터 시리즈",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "025",
+    "title": "반짝이는 궤도",
+    "students": [
+      "최예인"
+    ],
+    "subject": "computer-graphics-2",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "기억 속 장소를 그린 일러스트 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "026",
+    "title": "조용한 도시",
+    "students": [
+      "안수윤",
+      "서도온",
+      "정수연"
+    ],
+    "subject": "digital-content-design-1",
+    "fields": [
+      "graphic",
+      "game"
+    ],
+    "summary": "기억 속 장소를 그린 일러스트 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "027",
+    "title": "느린 목소리",
+    "students": [
+      "윤가결"
+    ],
+    "subject": "digital-content-design-1",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "기억 속 장소를 그린 일러스트 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "028",
+    "title": "조용한 여름",
+    "students": [
+      "홍나하"
+    ],
+    "subject": "digital-content-design-1",
+    "fields": [
+      "game"
+    ],
+    "summary": "혼자 사는 고양이의 하루를 따라가는 퍼즐 어드벤처 게임",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "029",
+    "title": "조용한 섬",
+    "students": [
+      "안예준"
+    ],
+    "subject": "digital-content-design-1",
+    "fields": [
+      "game"
+    ],
+    "summary": "빛을 모아 길을 여는 2D 플랫포머",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "030",
+    "title": "작은 파도",
+    "students": [
+      "강가율"
+    ],
+    "subject": "digital-content-design-1",
+    "fields": [
+      "game"
+    ],
+    "summary": "빛을 모아 길을 여는 2D 플랫포머",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "031",
+    "title": "투명한 조각",
+    "students": [
+      "정수연"
+    ],
+    "subject": "digital-content-design-1",
+    "fields": [
+      "graphic"
+    ],
+    "summary": "동화를 다시 쓴 그림책",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "032",
+    "title": "반짝이는 여름",
+    "students": [
+      "윤윤아"
+    ],
+    "subject": "entertainment-design-1",
+    "fields": [
+      "game",
+      "3d"
+    ],
+    "summary": "두 사람이 함께 푸는 협동 퍼즐 게임",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "033",
+    "title": "잃어버린 편지",
+    "students": [
+      "윤윤아"
+    ],
+    "subject": "entertainment-design-1",
+    "fields": [
+      "game"
+    ],
+    "summary": "혼자 사는 고양이의 하루를 따라가는 퍼즐 어드벤처 게임",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "034",
+    "title": "두 번째 산책",
+    "students": [
+      "정수은"
+    ],
+    "subject": "entertainment-design-1",
+    "fields": [
+      "3d"
+    ],
+    "summary": "빛과 재질을 실험한 3D 렌더링",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "035",
+    "title": "투명한 도시",
+    "students": [
+      "홍나하"
+    ],
+    "subject": "entertainment-design-1",
+    "fields": [
+      "game"
+    ],
+    "summary": "혼자 사는 고양이의 하루를 따라가는 퍼즐 어드벤처 게임",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "036",
+    "title": "흩어진 계절",
+    "students": [
+      "정수은"
+    ],
+    "subject": "entertainment-design-1",
+    "fields": [
+      "3d"
+    ],
+    "summary": "일상 사물을 재구성한 3D 조형 연작",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "037",
+    "title": "조용한 도시",
+    "students": [
+      "김채린"
+    ],
+    "subject": "entertainment-design-1",
+    "fields": [
+      "game"
+    ],
+    "summary": "혼자 사는 고양이의 하루를 따라가는 퍼즐 어드벤처 게임",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "038",
+    "title": "떠다니는 도시",
+    "students": [
+      "신서원"
+    ],
+    "subject": "digital-design-1",
+    "fields": [
+      "branding"
+    ],
+    "summary": "작은 카페의 로고와 패키지 디자인",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "039",
+    "title": "오래된 방",
+    "students": [
+      "최채연"
+    ],
+    "subject": "digital-design-1",
+    "fields": [
+      "branding"
+    ],
+    "summary": "로컬 음악 축제의 아이덴티티와 홍보물",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "040",
+    "title": "오래된 궤도",
+    "students": [
+      "안예준"
+    ],
+    "subject": "digital-design-1",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "동네 도서관 좌석을 예약하는 모바일 서비스",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "041",
+    "title": "작은 지도",
+    "students": [
+      "권현솔"
+    ],
+    "subject": "digital-design-1",
+    "fields": [
+      "branding"
+    ],
+    "summary": "지역 시장을 새롭게 소개하는 브랜드 아이덴티티",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "042",
+    "title": "떠다니는 계절",
+    "students": [
+      "박우연"
+    ],
+    "subject": "digital-design-1",
+    "fields": [
+      "branding"
+    ],
+    "summary": "독립 출판사를 위한 브랜드 시스템",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "043",
+    "title": "푸른 편지",
+    "students": [
+      "안수윤"
+    ],
+    "subject": "digital-design-1",
+    "fields": [
+      "branding"
+    ],
+    "summary": "작은 카페의 로고와 패키지 디자인",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "044",
+    "title": "조용한 정원",
+    "students": [
+      "최채연"
+    ],
+    "subject": "digital-video",
+    "fields": [
+      "video"
+    ],
+    "summary": "계절의 색을 따라가는 뮤직비디오",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "045",
+    "title": "반짝이는 산책",
+    "students": [
+      "권현솔"
+    ],
+    "subject": "digital-video",
+    "fields": [
+      "video"
+    ],
+    "summary": "한 사람의 아침을 담은 단편 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "046",
+    "title": "흩어진 섬",
+    "students": [
+      "서도온"
+    ],
+    "subject": "digital-video",
+    "fields": [
+      "video"
+    ],
+    "summary": "도시의 소리를 기록한 짧은 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": "우수상"
+  },
+  {
+    "id": "047",
+    "title": "잃어버린 지도",
+    "students": [
+      "최채연"
+    ],
+    "subject": "digital-video",
+    "fields": [
+      "video"
+    ],
+    "summary": "계절의 색을 따라가는 뮤직비디오",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "048",
+    "title": "조용한 방",
+    "students": [
+      "김채린"
+    ],
+    "subject": "digital-video",
+    "fields": [
+      "video"
+    ],
+    "summary": "손글씨가 움직이는 모션그래픽",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "049",
+    "title": "두 번째 섬",
+    "students": [
+      "조민린"
+    ],
+    "subject": "interaction-design",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "전시 관람 동선을 안내하는 웹 서비스",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "050",
+    "title": "마지막 조각",
+    "students": [
+      "임승온"
+    ],
+    "subject": "interaction-design",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "전시 관람 동선을 안내하는 웹 서비스",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "051",
+    "title": "낯선 계절",
+    "students": [
+      "이유람"
+    ],
+    "subject": "interaction-design",
+    "fields": [
+      "uxui",
+      "interaction"
+    ],
+    "summary": "혼자 사는 사람들을 위한 식단 기록 앱",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "052",
+    "title": "흩어진 궤도",
+    "students": [
+      "임승온",
+      "이민연"
+    ],
+    "subject": "interaction-design",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "분리배출 방법을 알려 주는 생활 도우미 앱",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "053",
+    "title": "보통의 정원",
+    "students": [
+      "류태준"
+    ],
+    "subject": "interaction-design",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "전시 관람 동선을 안내하는 웹 서비스",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "054",
+    "title": "보통의 여름",
+    "students": [
+      "조유진"
+    ],
+    "subject": "interaction-design",
+    "fields": [
+      "interaction",
+      "uxui"
+    ],
+    "summary": "센서로 식물의 상태를 보여 주는 장치",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "055",
+    "title": "느린 정원",
+    "students": [
+      "이민연",
+      "안나율"
+    ],
+    "subject": "branding-new-media",
+    "fields": [
+      "video"
+    ],
+    "summary": "도시의 소리를 기록한 짧은 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": "우수상"
+  },
+  {
+    "id": "056",
+    "title": "반짝이는 파도",
+    "students": [
+      "박채온"
+    ],
+    "subject": "branding-new-media",
+    "fields": [
+      "video"
+    ],
+    "summary": "도시의 소리를 기록한 짧은 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "057",
+    "title": "반짝이는 계절",
+    "students": [
+      "류태준"
+    ],
+    "subject": "branding-new-media",
+    "fields": [
+      "branding",
+      "video"
+    ],
+    "summary": "지역 시장을 새롭게 소개하는 브랜드 아이덴티티",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "058",
+    "title": "반짝이는 조각",
+    "students": [
+      "황서영"
+    ],
+    "subject": "branding-new-media",
+    "fields": [
+      "branding",
+      "video"
+    ],
+    "summary": "작은 카페의 로고와 패키지 디자인",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "059",
+    "title": "두 번째 계절",
+    "students": [
+      "황수영"
+    ],
+    "subject": "branding-new-media",
+    "fields": [
+      "video"
+    ],
+    "summary": "한 사람의 아침을 담은 단편 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "060",
+    "title": "조용한 목소리",
+    "students": [
+      "한유솔"
+    ],
+    "subject": "digital-design-2",
+    "fields": [
+      "branding",
+      "uxui"
+    ],
+    "summary": "지역 시장을 새롭게 소개하는 브랜드 아이덴티티",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  },
+  {
+    "id": "061",
+    "title": "마지막 산책",
+    "students": [
+      "권승율"
+    ],
+    "subject": "digital-design-2",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "분리배출 방법을 알려 주는 생활 도우미 앱",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "062",
+    "title": "밤의 지도",
+    "students": [
+      "황서영"
+    ],
+    "subject": "digital-design-2",
+    "fields": [
+      "uxui"
+    ],
+    "summary": "동네 도서관 좌석을 예약하는 모바일 서비스",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "063",
+    "title": "두 번째 신호",
+    "students": [
+      "이민연"
+    ],
+    "subject": "digital-design-2",
+    "fields": [
+      "branding"
+    ],
+    "summary": "작은 카페의 로고와 패키지 디자인",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "064",
+    "title": "작은 지도",
+    "students": [
+      "류태준"
+    ],
+    "subject": "digital-design-2",
+    "fields": [
+      "branding"
+    ],
+    "summary": "로컬 음악 축제의 아이덴티티와 홍보물",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "065",
+    "title": "반짝이는 파도",
+    "students": [
+      "윤하희"
+    ],
+    "subject": "advanced-digital-expression",
+    "fields": [
+      "video",
+      "3d"
+    ],
+    "summary": "계절의 색을 따라가는 뮤직비디오",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "066",
+    "title": "낯선 지도",
+    "students": [
+      "권승율"
+    ],
+    "subject": "advanced-digital-expression",
+    "fields": [
+      "3d"
+    ],
+    "summary": "캐릭터와 공간을 함께 설계한 3D 씬",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": ""
+  },
+  {
+    "id": "067",
+    "title": "오래된 섬",
+    "students": [
+      "정채은"
+    ],
+    "subject": "advanced-digital-expression",
+    "fields": [
+      "interaction",
+      "video"
+    ],
+    "summary": "손동작으로 소리를 그리는 인터랙티브 설치",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "068",
+    "title": "두 번째 산책",
+    "students": [
+      "정채은"
+    ],
+    "subject": "advanced-digital-expression",
+    "fields": [
+      "interaction",
+      "video"
+    ],
+    "summary": "센서로 식물의 상태를 보여 주는 장치",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "PLACEHOLDER",
+    "award": ""
+  },
+  {
+    "id": "069",
+    "title": "보통의 조각",
+    "students": [
+      "황수영"
+    ],
+    "subject": "advanced-digital-expression",
+    "fields": [
+      "video",
+      "interaction"
+    ],
+    "summary": "한 사람의 아침을 담은 단편 영상",
+    "description": "이 작업은 시안 확인을 위한 가짜 설명입니다. 실제 자료가 들어오면 학생이 제출한 작품 설명으로 바뀝니다. 두세 문장 정도의 길이를 가정해 화면 배치를 확인합니다.",
+    "thumb": "thumb.png",
+    "images": [
+      "detail.png"
+    ],
+    "youtube": "",
+    "award": "우수상"
+  }
+]

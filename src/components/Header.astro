@@ -1,0 +1,96 @@
+---
+import { url } from '../lib/url';
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: url(''), label: 'Works', match: (p: string) => p === url('') || p.startsWith(url('works')) || p.startsWith(url('subjects')) },
+  { href: url('about/'), label: 'About', match: (p: string) => p.startsWith(url('about')) },
+  { href: url('awards/'), label: 'Awards', match: (p: string) => p.startsWith(url('awards')) },
+];
+---
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href={url('')} aria-label="NMGD Showcase 2026-2 처음으로">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">NMGD <b>SHOWCASE</b> 26-2</span>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.match(path) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--header-h);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .logo__mark {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 10px 0 0 -4px var(--color-highlight);
+  }
+  .logo__text b {
+    font-weight: 800;
+  }
+  nav ul {
+    display: flex;
+    gap: clamp(12px, 3vw, 32px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    white-space: nowrap;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--color-text);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 479px) {
+    .logo__text b {
+      display: none;
+    }
+  }
+</style>

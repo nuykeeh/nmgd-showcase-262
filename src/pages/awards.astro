@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { site, works, grades } from '../lib/data';
+
+const awarded = works.filter((w) => w.award);
+---
+
+<Base title="NMGD Awards" description="2026년 2학기 NMGD Awards 우수상과 올해의 학생">
+  <div class="wrap">
+    <header class="awards-head">
+      <p class="eyebrow">NMGD Awards 2026-2</p>
+      <h1>NMGD Awards</h1>
+      <p>과목마다 한 작품을 우수상으로, 학년마다 한 명을 올해의 학생으로 선정했습니다.</p>
+    </header>
+
+    <section class="block" aria-labelledby="soty-heading">
+      <h2 id="soty-heading" class="section-title">올해의 학생</h2>
+      <ul class="soty">
+        {
+          site.studentOfTheYear.map((s) => (
+            <li data-grade={s.grade}>
+              <span class="soty__grade">
+                <span class="grade-dot" /> {s.grade}학년
+              </span>
+              <b>{s.name}</b>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      grades.map((g) => {
+        const list = awarded.filter((w) => w.grade === g);
+        return (
+          list.length > 0 && (
+            <section class="block">
+              <h2 class="section-title">
+                {g}학년 우수상 <small>{list.length}개 작품</small>
+              </h2>
+              <ul class="work-grid">
+                {list.map((w) => (
+                  <WorkCard work={w} />
+                ))}
+              </ul>
+            </section>
+          )
+        );
+      })
+    }
+  </div>
+</Base>
+
+<style>
+  .awards-head {
+    padding: clamp(32px, 6vw, 72px) 0 0;
+  }
+  h1 {
+    margin: 8px 0 16px;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .block {
+    margin-top: clamp(40px, 6vw, 80px);
+  }
+  .soty {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .soty li {
+    display: grid;
+    gap: 24px;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    border-top: 6px solid var(--grade-color);
+  }
+  .soty__grade {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .soty b {
+    font-size: var(--text-xl);
+  }
+</style>

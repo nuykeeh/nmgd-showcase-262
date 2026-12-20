@@ -1,0 +1,620 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import SubjectMark from '../components/SubjectMark.astro';
+import { works, subjects, fields, grades, site } from '../lib/data';
+
+// 드래그 보기(PC)에서 카드가 놓일 자리. 벽돌 쌓기 배열에 조금씩 흔들림을 준다.
+const CARD_W = 240;
+const CELL_W = 320;
+const CELL_H = 380;
+const cols = Math.ceil(Math.sqrt(works.length * 1.6));
+const rows = Math.ceil(works.length / cols);
+const jitter = (i: number, k: number) => Math.round(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1 * 48);
+const positions = works.map((_, i) => {
+  const col = i % cols;
+  const row = Math.floor(i / cols);
+  return {
+    x: 80 + col * CELL_W + (row % 2 ? CELL_W / 2 : 0) + jitter(i, 1),
+    y: 80 + row * CELL_H + jitter(i, 2),
+  };
+});
+const planeW = 160 + cols * CELL_W + CELL_W / 2 + CARD_W;
+const planeH = 160 + rows * CELL_H;
+
+const searchText = (w: (typeof works)[number]) =>
+  [w.title, ...w.students, w.subjectData.name, w.summary].join(' ').toLowerCase().replace(/\s+/g, '');
+---
+
+<Base>
+  <section class="intro wrap">
+    <div>
+      <p class="eyebrow">{site.title}</p>
+      <h1 class="intro__title">2026년 2학기 NMGD 온라인 과제전</h1>
+    </div>
+    <p class="intro__stats">
+      <span><b>{grades.length}</b>개 학년</span>
+      <span><b>{subjects.length}</b>개 과목</span>
+      <span><b>{works.length}</b>개 작품</span>
+    </p>
+  </section>
+
+  <section class="wrap explorer" aria-labelledby="works-heading">
+    <h2 id="works-heading" class="visually-hidden">전체 작품</h2>
+
+    <form class="filters" role="search" aria-label="작품 찾기" data-filters>
+      <fieldset class="filters__row">
+        <legend class="filters__label">학년</legend>
+        <div class="filters__chips" data-group="grade">
+          <button type="button" class="chip" data-value="" aria-pressed="true">전체</button>
+          {
+            grades.map((g) => (
+              <button type="button" class="chip" data-value={String(g)} data-grade={g} aria-pressed="false">
+                <span class="grade-dot" />
+                {g}학년
+              </button>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="filters__row">
+        <legend class="filters__label">과목</legend>
+        <div class="filters__chips filters__chips--scroll" data-group="subject">
+          <button type="button" class="chip" data-value="" aria-pressed="true">전체</button>
+          {
+            subjects.map((s) => (
+              <button type="button" class="chip" data-value={s.slug} data-grade={s.grade} aria-pressed="false">
+                <SubjectMark index={s.index} grade={s.grade} size={14} />
+                {s.name}
+              </button>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="filters__row">
+        <legend class="filters__label">분야</legend>
+        <div class="filters__chips filters__chips--scroll" data-group="field">
+          <button type="button" class="chip" data-value="" aria-pressed="true">전체</button>
+          {
+            fields.map((f) => (
+              <button type="button" class="chip" data-value={f.slug} aria-pressed="false">
+                {f.name}
+              </button>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="filters__row filters__row--tools">
+        <label class="search">
+          <span class="visually-hidden">작품명, 이름, 과목 검색</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+            ><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+              d="M15.5 15.5 21 21"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"></path></svg
+          >
+          <input type="search" name="q" placeholder="작품명·이름·과목 검색" autocomplete="off" data-search />
+        </label>
+        <div class="view-toggle" role="group" aria-label="보기 방식" data-view-toggle>
+          <button type="button" data-view="grid" aria-pressed="true">그리드</button>
+          <button type="button" data-view="canvas" aria-pressed="false">드래그 보기</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="results">
+      <p aria-live="polite" data-count>전체 {works.length}개 작품</p>
+      <button type="button" class="results__reset" data-reset hidden>필터 초기화</button>
+    </div>
+
+    <div class="stage" data-stage data-view="grid" style={`--plane-w:${planeW}px;--plane-h:${planeH}px;--card-w:${CARD_W}px`}>
+      <ul class="work-grid" data-grid>
+        {
+          works.map((w, i) => (
+            <WorkCard
+              work={w}
+              eager={i < 4}
+              data-match="1"
+              data-grade={w.grade}
+              data-subject={w.subject}
+              data-fields={w.fields.join(' ')}
+              data-search={searchText(w)}
+              style={`--x:${positions[i].x}px;--y:${positions[i].y}px`}
+            />
+          ))
+        }
+      </ul>
+      <p class="empty" data-empty hidden>조건에 맞는 작품이 없습니다.</p>
+      <p class="stage__hint" aria-hidden="true">끌어서 둘러보기 · 휠로 이동</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: clamp(24px, 4vw, 48px);
+    padding-bottom: clamp(16px, 2vw, 24px);
+  }
+  .intro__title {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.1rem + 2.2vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .intro__stats {
+    display: flex;
+    gap: 16px;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .intro__stats b {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .filters {
+    display: grid;
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-text);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .filters__row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .filters__label {
+    float: left;
+    padding: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .filters__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .chip[data-empty='true']:not([aria-pressed='true']) {
+    opacity: 0.35;
+  }
+  .filters__row--tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 6px;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 420px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-muted);
+  }
+  .search:focus-within {
+    border-color: var(--color-text);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text);
+  }
+  .view-toggle {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+  }
+  .view-toggle button {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .view-toggle button[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  /* 드래그 보기는 큰 화면 + 마우스에서만 */
+  @media (max-width: 899px), (pointer: coarse) {
+    .view-toggle {
+      display: none;
+    }
+  }
+  @media (max-width: 719px) {
+    .filters__row {
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 8px;
+    }
+    .filters__row--tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* 모바일에서는 칩을 한 줄로 두고 옆으로 넘긴다 */
+    .filters__chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-right: calc(var(--gutter) * -1);
+      padding-right: var(--gutter);
+      scrollbar-width: none;
+    }
+    .filters__chips::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .results :global(b) {
+    color: var(--color-text);
+  }
+  .results__reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .stage[data-view='grid'] :global(.work-card[data-match='0']) {
+    display: none;
+  }
+  .stage__hint {
+    display: none;
+  }
+  .empty {
+    padding: 80px 0;
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  /* 드래그 보기 */
+  .stage[data-view='canvas'] {
+    position: relative;
+    height: min(78svh, 900px);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .stage[data-view='canvas'].is-dragging {
+    cursor: grabbing;
+  }
+  .stage[data-view='canvas'] .work-grid {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--plane-w);
+    height: var(--plane-h);
+    will-change: transform;
+  }
+  .stage[data-view='canvas'].is-gliding .work-grid {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .stage[data-view='canvas'] :global(.work-card) {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--card-w);
+    transition: opacity 0.3s ease;
+  }
+  .stage[data-view='canvas'] :global(.work-card[data-match='0']) {
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .stage[data-view='canvas'] .empty {
+    position: absolute;
+    inset: auto 0 24px;
+    padding: 0;
+  }
+  .stage[data-view='canvas'] .stage__hint {
+    display: block;
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--text-xs);
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  type State = { grade: string; subject: string; field: string; q: string; view: 'grid' | 'canvas' };
+
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('.work-card')];
+  const countEl = document.querySelector<HTMLElement>('[data-count]')!;
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const emptyEl = document.querySelector<HTMLElement>('[data-empty]')!;
+  const searchInput = form.querySelector<HTMLInputElement>('[data-search]')!;
+  const groups = {
+    grade: form.querySelector<HTMLElement>('[data-group="grade"]')!,
+    subject: form.querySelector<HTMLElement>('[data-group="subject"]')!,
+    field: form.querySelector<HTMLElement>('[data-group="field"]')!,
+  };
+  const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-view-toggle] button')];
+  const canvasAllowed = window.matchMedia('(min-width: 900px) and (pointer: fine)');
+
+  const valuesOf = (group: HTMLElement) => [...group.querySelectorAll<HTMLButtonElement>('button')].map((b) => b.dataset.value!);
+  const valid = {
+    grade: new Set(valuesOf(groups.grade)),
+    subject: new Set(valuesOf(groups.subject)),
+    field: new Set(valuesOf(groups.field)),
+  };
+  const subjectGrade = new Map(
+    [...groups.subject.querySelectorAll<HTMLButtonElement>('button[data-grade]')].map((b) => [b.dataset.value!, b.dataset.grade!]),
+  );
+  const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+
+  function readUrl(): State {
+    const p = new URLSearchParams(location.search);
+    const get = (k: keyof typeof valid) => {
+      const v = p.get(k) ?? '';
+      return valid[k].has(v) ? v : '';
+    };
+    const state: State = {
+      grade: get('grade'),
+      subject: get('subject'),
+      field: get('field'),
+      q: (p.get('q') ?? '').slice(0, 50),
+      view: p.get('view') === 'canvas' ? 'canvas' : 'grid',
+    };
+    // 과목이 정해지면 학년은 그 과목의 학년으로 맞춘다
+    if (state.subject && state.grade && subjectGrade.get(state.subject) !== state.grade) state.grade = subjectGrade.get(state.subject)!;
+    return state;
+  }
+
+  function writeUrl(state: State, push: boolean) {
+    const p = new URLSearchParams();
+    if (state.grade) p.set('grade', state.grade);
+    if (state.subject) p.set('subject', state.subject);
+    if (state.field) p.set('field', state.field);
+    if (state.q) p.set('q', state.q);
+    if (state.view === 'canvas') p.set('view', 'canvas');
+    const qs = p.toString();
+    const next = `${location.pathname}${qs ? `?${qs}` : ''}`;
+    if (next === `${location.pathname}${location.search}`) return;
+    history[push ? 'pushState' : 'replaceState'](null, '', next);
+  }
+
+  const matches = (card: HTMLElement, s: Pick<State, 'grade' | 'subject' | 'field' | 'q'>) =>
+    (!s.grade || card.dataset.grade === s.grade) &&
+    (!s.subject || card.dataset.subject === s.subject) &&
+    (!s.field || card.dataset.fields!.split(' ').includes(s.field)) &&
+    (!s.q || card.dataset.search!.includes(normalize(s.q)));
+
+  let state = readUrl();
+
+  function render() {
+    // 버튼 상태
+    for (const key of ['grade', 'subject', 'field'] as const) {
+      for (const b of groups[key].querySelectorAll<HTMLButtonElement>('button')) {
+        b.setAttribute('aria-pressed', String(b.dataset.value === state[key]));
+        // 다른 조건과 겹쳐 결과가 0개가 되는 선택지는 흐리게
+        if (b.dataset.value) {
+          const n = cards.filter((c) => matches(c, { ...state, [key]: b.dataset.value })).length;
+          b.dataset.empty = String(n === 0);
+        }
+      }
+    }
+    // 학년을 고르면 그 학년 과목만 보인다
+    for (const b of groups.subject.querySelectorAll<HTMLButtonElement>('button[data-grade]')) {
+      b.hidden = !!state.grade && b.dataset.grade !== state.grade;
+    }
+    if (searchInput.value !== state.q) searchInput.value = state.q;
+
+    let shown = 0;
+    for (const card of cards) {
+      const ok = matches(card, state);
+      card.dataset.match = ok ? '1' : '0';
+      if (ok) shown++;
+    }
+    const filtered = !!(state.grade || state.subject || state.field || state.q);
+    countEl.innerHTML = filtered ? `전체 ${cards.length}개 중 <b>${shown}</b>개 작품` : `전체 <b>${cards.length}</b>개 작품`;
+    resetBtn.hidden = !filtered;
+    emptyEl.hidden = shown > 0;
+
+    setView(state.view === 'canvas' && canvasAllowed.matches ? 'canvas' : 'grid');
+  }
+
+  function update(patch: Partial<State>, push = true) {
+    state = { ...state, ...patch };
+    if (patch.grade !== undefined && state.subject && subjectGrade.get(state.subject) !== state.grade && state.grade) state.subject = '';
+    if (patch.subject) state.grade = subjectGrade.get(patch.subject) ?? state.grade;
+    writeUrl(state, push);
+    render();
+    if (state.view === 'canvas') focusMatches();
+  }
+
+  for (const key of ['grade', 'subject', 'field'] as const) {
+    groups[key].addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (b) update({ [key]: b.dataset.value });
+    });
+  }
+
+  let typing: number | undefined;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = window.setTimeout(() => update({ q: searchInput.value.trim() }, false), 150);
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  resetBtn.addEventListener('click', () => update({ grade: '', subject: '', field: '', q: '' }));
+  window.addEventListener('popstate', () => {
+    state = readUrl();
+    render();
+  });
+
+  // ---- 드래그 보기 ----
+  let tx = 0;
+  let ty = 0;
+  let currentView: State['view'] | null = null;
+
+  const apply = () => (grid.style.transform = `translate3d(${tx}px, ${ty}px, 0)`);
+  function clamp() {
+    const pad = 200;
+    const minX = stage.clientWidth - grid.offsetWidth - pad;
+    const minY = stage.clientHeight - grid.offsetHeight - pad;
+    tx = Math.min(pad, Math.max(minX, tx));
+    ty = Math.min(pad, Math.max(minY, ty));
+  }
+  function glideTo(x: number, y: number) {
+    stage.classList.add('is-gliding');
+    tx = x;
+    ty = y;
+    clamp();
+    apply();
+    window.setTimeout(() => stage.classList.remove('is-gliding'), 600);
+  }
+  function focusMatches() {
+    const hits = cards.filter((c) => c.dataset.match === '1');
+    const list = hits.length ? hits : cards;
+    const cx = list.reduce((s, c) => s + c.offsetLeft + c.offsetWidth / 2, 0) / list.length;
+    const cy = list.reduce((s, c) => s + c.offsetTop + c.offsetHeight / 2, 0) / list.length;
+    glideTo(stage.clientWidth / 2 - cx, stage.clientHeight / 2 - cy);
+  }
+
+  function setView(view: State['view']) {
+    if (view === currentView) return;
+    currentView = view;
+    stage.dataset.view = view;
+    for (const b of viewButtons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    if (view === 'canvas') {
+      tx = (stage.clientWidth - grid.offsetWidth) / 2;
+      ty = (stage.clientHeight - grid.offsetHeight) / 2;
+      clamp();
+      apply();
+    } else {
+      grid.style.transform = '';
+    }
+  }
+
+  viewButtons.forEach((b) =>
+    b.addEventListener('click', () => {
+      update({ view: b.dataset.view as State['view'] }, false);
+      if (b.dataset.view === 'canvas') stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }),
+  );
+  canvasAllowed.addEventListener('change', render);
+
+  let drag: { id: number; x: number; y: number; tx: number; ty: number; moved: boolean } | null = null;
+  let suppressClick = false;
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (currentView !== 'canvas' || e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx, ty, moved: false };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('is-dragging');
+    }
+    tx = drag.tx + dx;
+    ty = drag.ty + dy;
+    clamp();
+    apply();
+  });
+  const endDrag = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    suppressClick = drag.moved;
+    drag = null;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  // 끌고 난 직후의 클릭은 작품으로 넘어가지 않게 막는다
+  stage.addEventListener(
+    'click',
+    (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    },
+    true,
+  );
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      if (currentView !== 'canvas') return;
+      e.preventDefault();
+      tx -= e.deltaX;
+      ty -= e.deltaY;
+      clamp();
+      apply();
+    },
+    { passive: false },
+  );
+  // 키보드로 카드에 들어가면 그 카드가 보이게 옮긴다
+  grid.addEventListener('focusin', (e) => {
+    if (currentView !== 'canvas' || !(e.target as HTMLElement).matches(':focus-visible')) return;
+    const card = (e.target as HTMLElement).closest<HTMLElement>('.work-card');
+    if (card) glideTo(stage.clientWidth / 2 - card.offsetLeft - card.offsetWidth / 2, stage.clientHeight / 2 - card.offsetTop - card.offsetHeight / 2);
+  });
+  // 포커스가 들어가면 브라우저가 stage 자체를 스크롤하므로 되돌린다(이동은 transform으로만)
+  stage.addEventListener('scroll', () => {
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  });
+  window.addEventListener('resize', () => {
+    if (currentView === 'canvas') {
+      clamp();
+      apply();
+    }
+  });
+
+  render();
+  if (currentView === 'canvas') focusMatches();
+</script>

@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/data';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 공유 미리보기 이미지. 사이트 안 경로(예: /_astro/...)나 절대 주소 */
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description = site.description, image = url('og-default.png'), type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.title}` : `${site.title} | ${site.titleKo}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f5f1" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.titleKo} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문 바로가기</a>
+    <div class="draft-bar">시안 · 가짜 작품 데이터로 만든 화면입니다</div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 8px;
+    top: -48px;
+    z-index: 100;
+    padding: 8px 12px;
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .skip:focus {
+    top: 8px;
+  }
+  .draft-bar {
+    padding: 6px var(--gutter);
+    background: var(--color-highlight);
+    color: #fff;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-align: center;
+  }
+  main {
+    min-height: 60vh;
+  }
+</style>

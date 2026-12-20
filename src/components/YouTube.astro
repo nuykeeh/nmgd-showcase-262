@@ -1,0 +1,104 @@
+---
+// 긴 영상은 유튜브에 올리고 주소의 영상 ID만 works.json 의 youtube 에 적는다.
+// 처음에는 썸네일만 보여 주고, 눌렀을 때 플레이어를 불러온다(페이지가 가벼워진다).
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const placeholder = id === 'PLACEHOLDER';
+---
+
+{
+  placeholder ? (
+    <div class="yt yt--placeholder">
+      <span class="yt__play" aria-hidden="true" />
+      <p>유튜브 영상이 들어갈 자리</p>
+    </div>
+  ) : (
+    <div class="yt" data-yt={id}>
+      <button type="button" class="yt__button" aria-label={`${title} 영상 재생`}>
+        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+        <span class="yt__play" aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
+<style>
+  .yt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #000;
+  }
+  .yt--placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    background: repeating-linear-gradient(-45deg, #161616 0 14px, #1d1d1d 14px 28px);
+    color: #bbb;
+    font-size: var(--text-sm);
+  }
+  .yt__button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .yt__button img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  .yt__play {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+  .yt__play::after {
+    content: '';
+    position: absolute;
+    left: 29px;
+    top: 24px;
+    border-left: 20px solid #fff;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+  }
+  .yt__button:hover .yt__play {
+    transform: scale(1.06);
+  }
+  .yt :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-yt]')) {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      iframe.title = box.querySelector('button')?.getAttribute('aria-label') ?? '영상';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      box.replaceChildren(iframe);
+    });
+  }
+</script>

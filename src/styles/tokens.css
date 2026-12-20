@@ -1,0 +1,41 @@
+/*
+  디자인 변수. 포스터가 나오면 이 파일만 바꾼다.
+  색 · 서체 · 간격 · 모서리를 여기서 관리하고, 다른 CSS에서는 값을 직접 쓰지 않는다.
+*/
+:root {
+  /* 색 */
+  --color-bg: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-muted: #6b6a66;
+  --color-line: #dcdad3;
+  --color-accent: #3a2cff;
+  --color-accent-ink: #ffffff;
+  --color-highlight: #ff5b2e;
+
+  /* 학년 색: 과목 그래픽과 표시 점에 쓴다 */
+  --color-grade-1: #ff5b2e;
+  --color-grade-2: #3a2cff;
+  --color-grade-3: #0f9d74;
+
+  /* 서체 */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* 글자 크기 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-2xl: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+
+  /* 간격 · 크기 */
+  --gutter: clamp(16px, 3vw, 40px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --max: 1440px;
+  --header-h: 56px;
+  --radius: 4px;
+  --radius-pill: 999px;
+}

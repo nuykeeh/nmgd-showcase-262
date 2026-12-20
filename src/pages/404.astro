@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="페이지를 찾을 수 없습니다">
+  <div class="wrap notfound">
+    <p class="eyebrow">404</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나 없는 작품입니다.</p>
+    <a class="chip" href={url('')}>전체 작품 보기</a>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding-top: clamp(48px, 10vw, 120px);
+  }
+  h1 {
+    font-size: var(--text-xl);
+    font-weight: 800;
+  }
+</style>

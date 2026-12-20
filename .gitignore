@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+
+# 원본 영상과 고용량 원본 이미지는 저장소에 넣지 않는다
+originals/
+*.mp4
+*.mov
+*.psd
+*.ai

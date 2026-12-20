@@ -1,0 +1,63 @@
+---
+import { site } from '../lib/data';
+
+const d = site.department;
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <p class="footer__name">{d.name}</p>
+      <address>
+        {d.address}<br />
+        <a href={`tel:${d.tel.replaceAll('-', '')}`}>{d.tel}</a> · <a href={`mailto:${d.email}`}>{d.email}</a>
+      </address>
+    </div>
+    <ul class="footer__links">
+      <li><a href={d.homepage} target="_blank" rel="noopener">NMGD 홈페이지</a></li>
+      <li><a href={d.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={d.archive} target="_blank" rel="noopener">지난 과제전</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer__copy">© 2026 New Media &amp; Game Design, Daegu Catholic University</div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: clamp(64px, 10vw, 140px);
+    padding: 40px 0 32px;
+    border-top: 1px solid var(--color-text);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer__name {
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  address {
+    font-style: normal;
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  .footer__copy {
+    margin-top: 32px;
+    font-size: var(--text-xs);
+  }
+</style>

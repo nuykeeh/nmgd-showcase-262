@@ -1,0 +1,15 @@
+[
+  { "slug": "storytelling-design", "name": "스토리텔링과디자인", "grade": 1, "professor": "담당 교수명", "description": "이야기의 구조를 이해하고 시각 언어로 풀어내는 방법을 익힌다." },
+  { "slug": "digital-design-literacy", "name": "디지털디자인리터러시", "grade": 1, "professor": "담당 교수명", "description": "디지털 환경에서 디자인을 읽고 쓰는 기본기를 다진다." },
+  { "slug": "digital-typeface", "name": "디지털타입페이스", "grade": 1, "professor": "담당 교수명", "description": "글자의 형태와 질서를 관찰하고 직접 서체를 설계한다." },
+  { "slug": "digital-formative", "name": "디지털조형", "grade": 1, "professor": "담당 교수명", "description": "점·선·면과 입체의 조형 원리를 디지털 도구로 실험한다." },
+  { "slug": "computer-graphics-2", "name": "컴퓨터그래픽스2", "grade": 1, "professor": "담당 교수명", "description": "2D·3D 그래픽 툴을 활용해 이미지를 구성하고 완성한다." },
+  { "slug": "digital-content-design-1", "name": "디지털콘텐츠디자인1", "grade": 2, "professor": "담당 교수명", "description": "기획부터 제작까지 하나의 디지털 콘텐츠를 완성한다." },
+  { "slug": "entertainment-design-1", "name": "엔터테인먼트디자인1", "grade": 2, "professor": "담당 교수명", "description": "게임과 캐릭터, 세계관을 중심으로 엔터테인먼트 콘텐츠를 디자인한다." },
+  { "slug": "digital-design-1", "name": "디지털디자인1", "grade": 2, "professor": "담당 교수명", "description": "사용자 경험을 고려한 디지털 서비스의 화면을 설계한다." },
+  { "slug": "digital-video", "name": "디지털비디오", "grade": 2, "professor": "담당 교수명", "description": "촬영과 편집, 모션을 통해 영상 언어를 익힌다." },
+  { "slug": "interaction-design", "name": "인터랙션디자인", "grade": 3, "professor": "담당 교수명", "description": "사람과 시스템이 주고받는 상호작용을 설계하고 프로토타입으로 검증한다." },
+  { "slug": "branding-new-media", "name": "브랜딩과뉴미디어", "grade": 3, "professor": "담당 교수명", "description": "브랜드의 정체성을 세우고 뉴미디어 환경으로 확장한다." },
+  { "slug": "digital-design-2", "name": "디지털디자인2", "grade": 3, "professor": "담당 교수명", "description": "서비스의 문제를 정의하고 UX/UI로 해결안을 제시한다." },
+  { "slug": "advanced-digital-expression", "name": "고급디지털표현", "grade": 3, "professor": "담당 교수명", "description": "3D, 영상, 인터랙션을 넘나드는 실험적 표현을 탐구한다." }
+]

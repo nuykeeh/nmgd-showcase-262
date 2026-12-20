@@ -1,0 +1,322 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import SubjectMark from '../../components/SubjectMark.astro';
+import YouTube from '../../components/YouTube.astro';
+import { works, worksOf, fieldName, studentLine, type Work } from '../../lib/data';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return works.map((work, i) => ({
+    params: { id: work.id },
+    props: { work, prev: works[i - 1] ?? null, next: works[i + 1] ?? null },
+  }));
+}
+
+interface Props {
+  work: Work;
+  prev: Work | null;
+  next: Work | null;
+}
+
+const { work, prev, next } = Astro.props;
+const subject = work.subjectData;
+const sameSubject = worksOf(work.subject).filter((w) => w.id !== work.id);
+// 같은 학생(팀원 포함)이 낸 다른 과목 작품
+const sameStudent = works.filter((w) => w.subject !== work.subject && w.students.some((s) => work.students.includes(s)));
+const og = await getImage({ src: work.thumbImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+---
+
+<Base title={`${work.title} — ${studentLine(work)}`} description={`${subject.name} · ${work.summary}`} image={og.src} type="article">
+  <article class="work">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="현재 위치">
+        <a href={url('')}>Works</a>
+        <span aria-hidden="true">/</span>
+        <a href={url(`?grade=${work.grade}`)}>{work.grade}학년</a>
+        <span aria-hidden="true">/</span>
+        <a href={url(`subjects/${subject.slug}/`)}>{subject.name}</a>
+      </nav>
+
+      <header class="work__head">
+        <div>
+          <p class="work__subject" data-grade={work.grade}>
+            <SubjectMark index={subject.index} grade={subject.grade} size={20} />
+            {subject.name}
+          </p>
+          <h1 class="work__title">{work.title}</h1>
+          <p class="work__students">{studentLine(work)}</p>
+        </div>
+        <div class="work__about">
+          <p class="work__summary">{work.summary}</p>
+          {work.description && <p class="work__desc">{work.description}</p>}
+          <dl class="work__meta">
+            <div>
+              <dt>과목</dt>
+              <dd><a href={url(`subjects/${subject.slug}/`)}>{work.grade}학년 {subject.name}</a></dd>
+            </div>
+            <div>
+              <dt>담당 교수</dt>
+              <dd>{subject.professor}</dd>
+            </div>
+            <div>
+              <dt>분야</dt>
+              <dd class="work__fields">
+                {work.fields.map((f) => <a class="chip" href={url(`?field=${f}`)}>{fieldName(f)}</a>)}
+              </dd>
+            </div>
+            {
+              work.award && (
+                <div>
+                  <dt>수상</dt>
+                  <dd>
+                    <a href={url('awards/')}>NMGD Awards {work.award}</a>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+        </div>
+      </header>
+    </div>
+
+    <div class="work__media">
+      {work.youtube && <YouTube id={work.youtube} title={work.title} />}
+      {
+        work.detailImages.map((img, i) => (
+          <Image
+            src={img}
+            alt={i === 0 ? `${work.title} 작품 이미지` : `${work.title} 작품 이미지 ${i + 1}`}
+            widths={[800, 1200, 1600]}
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            format="webp"
+            loading={i === 0 && !work.youtube ? 'eager' : 'lazy'}
+          />
+        ))
+      }
+    </div>
+
+    <div class="wrap">
+      <nav class="pager" aria-label="작품 이동">
+        {
+          prev ? (
+            <a class="pager__item pager__item--prev" href={url(`works/${prev.id}/`)} rel="prev">
+              <span class="eyebrow">← 이전 작품</span>
+              <span class="pager__title">{prev.title}</span>
+              <span class="pager__sub">{prev.subjectData.name} · {studentLine(prev)}</span>
+            </a>
+          ) : (
+            <span class="pager__item" />
+          )
+        }
+        <a class="pager__all" href={url(`?subject=${subject.slug}`)}>과목 작품 모두 보기</a>
+        {
+          next ? (
+            <a class="pager__item pager__item--next" href={url(`works/${next.id}/`)} rel="next">
+              <span class="eyebrow">다음 작품 →</span>
+              <span class="pager__title">{next.title}</span>
+              <span class="pager__sub">{next.subjectData.name} · {studentLine(next)}</span>
+            </a>
+          ) : (
+            <span class="pager__item" />
+          )
+        }
+      </nav>
+
+      {
+        sameStudent.length > 0 && (
+          <section class="related">
+            <h2 class="section-title">
+              {work.students.length > 1 ? '팀원의 다른 작품' : `${work.students[0]}의 다른 작품`}
+              <small>{sameStudent.length}개</small>
+            </h2>
+            <ul class="work-grid">
+              {sameStudent.map((w) => (
+                <WorkCard work={w} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        sameSubject.length > 0 && (
+          <section class="related">
+            <h2 class="section-title">
+              <span>{subject.name}의 다른 작품</span>
+              <small>{sameSubject.length}개</small>
+            </h2>
+            <ul class="work-grid">
+              {sameSubject.map((w) => (
+                <WorkCard work={w} showSubject={false} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Base>
+
+<style>
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .crumbs a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  .work__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px clamp(24px, 5vw, 80px);
+    padding: clamp(28px, 5vw, 56px) 0 clamp(32px, 5vw, 56px);
+  }
+  .work__subject {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .work__title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .work__students {
+    margin-top: 12px;
+    font-size: var(--text-lg);
+    font-weight: 500;
+  }
+  .work__summary {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .work__desc {
+    margin-top: 12px;
+    color: var(--color-muted);
+  }
+  .work__meta {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-line);
+    font-size: var(--text-sm);
+  }
+  .work__meta > div {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+  }
+  .work__meta dt {
+    color: var(--color-muted);
+  }
+  .work__meta dd {
+    margin: 0;
+  }
+  .work__meta dd > a:not(.chip):hover {
+    text-decoration: underline;
+  }
+  .work__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  @media (max-width: 799px) {
+    .work__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .work__media {
+    display: grid;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--color-surface);
+  }
+  .work__media img {
+    width: 100%;
+  }
+  .work__media > :global(.yt) {
+    margin-bottom: var(--gap);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-top: clamp(40px, 6vw, 72px);
+    padding: 24px 0;
+    border-top: 1px solid var(--color-text);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .pager__item {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pager__item--next {
+    text-align: right;
+  }
+  .pager__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pager__sub {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  a.pager__item:hover .pager__title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .pager__all {
+    padding: 8px 16px;
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+  .pager__all:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  @media (max-width: 719px) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .pager__all {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
+    }
+    .pager__title {
+      font-size: var(--text-md);
+    }
+  }
+
+  .related {
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import SubjectMark from '../components/SubjectMark.astro';
+import { site, grades, subjectsOf, worksOf, works } from '../lib/data';
+import { url } from '../lib/url';
+---
+
+<Base title="About" description={site.description}>
+  <div class="wrap">
+    <header class="about-head">
+      <p class="eyebrow">About</p>
+      <h1>{site.titleKo}</h1>
+      <div class="about-head__intro">
+        {site.intro.map((line) => <p>{line}</p>)}
+      </div>
+    </header>
+
+    <section class="block" aria-labelledby="subjects-heading">
+      <h2 id="subjects-heading" class="section-title">
+        과목 <small>{grades.length}개 학년 · 작품 {works.length}개</small>
+      </h2>
+      <div class="grades">
+        {
+          grades.map((g) => (
+            <div class="grade" data-grade={g}>
+              <h3 class="grade__title">
+                <span class="grade-dot" />
+                {g}학년
+              </h3>
+              <ul class="subject-list">
+                {subjectsOf(g).map((s) => (
+                  <li>
+                    <a href={url(`subjects/${s.slug}/`)}>
+                      <SubjectMark index={s.index} grade={s.grade} size={36} />
+                      <span>
+                        <b>{s.name}</b>
+                        <small>
+                          {s.professor} · 작품 {worksOf(s.slug).length}개
+                        </small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="credits-heading">
+      <h2 id="credits-heading" class="section-title">만든 사람들</h2>
+      <dl class="credits">
+        <div>
+          <dt>지도</dt>
+          <dd>{site.credits.advisors.join(', ')}</dd>
+        </div>
+        {
+          site.credits.makers.map((m) => (
+            <div>
+              <dt>{m.role}</dt>
+              <dd>{m.name}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about-head {
+    padding: clamp(32px, 6vw, 72px) 0 clamp(32px, 5vw, 56px);
+  }
+  h1 {
+    margin-top: 8px;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .about-head__intro {
+    display: grid;
+    gap: 8px;
+    max-width: 40em;
+    margin-top: 24px;
+    font-size: var(--text-lg);
+  }
+  .block {
+    margin-top: clamp(40px, 6vw, 80px);
+  }
+  .grades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--gap);
+  }
+  .grade__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: var(--text-md);
+  }
+  .subject-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .subject-list a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .subject-list a:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .subject-list span {
+    display: grid;
+  }
+  .subject-list small {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+  .credits {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+  .credits div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .credits dt {
+    color: var(--color-muted);
+  }
+  .credits dd {
+    margin: 0;
+  }
+</style>

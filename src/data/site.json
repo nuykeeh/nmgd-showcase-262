@@ -1,0 +1,30 @@
+{
+  "title": "NMGD Showcase 2026-2",
+  "titleKo": "2026년 2학기 NMGD 온라인 과제전",
+  "description": "대구가톨릭대학교 뉴미디어&게임디자인과 2026년 2학기 과제전. 1~3학년 학생들의 한 학기 작업을 소개합니다.",
+  "intro": [
+    "한 학기 동안 학생들이 고민하고 만들어 온 작업을 한자리에 모았습니다.",
+    "게임, UX/UI, 브랜딩, 3D, 영상까지 뉴미디어&게임디자인과의 다양한 시선을 만나 보세요."
+  ],
+  "openDate": "2027-01-28",
+  "studentOfTheYear": [
+    { "grade": 1, "name": "학생 이름" },
+    { "grade": 2, "name": "학생 이름" },
+    { "grade": 3, "name": "학생 이름" }
+  ],
+  "credits": {
+    "advisors": ["지도 교수명"],
+    "makers": [
+      { "role": "기획·디자인·개발", "name": "이희균" }
+    ]
+  },
+  "department": {
+    "name": "대구가톨릭대학교 뉴미디어&게임디자인과",
+    "address": "38430 경상북도 경산시 하양읍 하양로 13-13 성카타리나관(D15)",
+    "tel": "053-850-3920",
+    "email": "helpdx@gmail.com",
+    "homepage": "http://nmgd.kr",
+    "instagram": "https://www.instagram.com/nmgd.dcu/",
+    "archive": "http://nmgd.kr/showcases"
+  }
+}
